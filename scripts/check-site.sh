@@ -37,7 +37,7 @@ grep -q "VALIDSIG $FPR" <<< "$out" || err "Signature de security.txt invalide"
 exp=$(sed -n 's/^Expires: //p' "$S/.well-known/security.txt" | head -n1)
 left=$(( ( $(date -u -d "$exp" +%s) - $(date -u +%s) ) / 86400 ))
 echo "security.txt expire dans $left jours"
-[ "$left" -ge 30 ] || err "security.txt expire dans moins de 30 jours : le renouveler (BobineWeb : scripts/security-txt/sign.sh)"
+[ "$left" -ge 30 ] || err "security.txt expire dans moins de 30 jours : le renouveler et le signer, puis le recopier ici"
 
 kexp=$(gpg --homedir "$gh" --batch --with-colons --list-keys 2>/dev/null | awk -F: '/^pub/{print $7; exit}')
 kleft=$(( ( kexp - $(date -u +%s) ) / 86400 ))
