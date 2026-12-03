@@ -95,7 +95,7 @@ jobs:
           expires="$(sed -n 's/^Expires: //p' /tmp/security-main.txt | head -n1)"
           left=$(( ( $(date -u -d "$expires" +%s) - $(date -u +%s) ) / 86400 ))
           echo "security.txt expire dans $left jours ($expires)"
-          [ "$left" -ge 30 ] || { echo "::error::security.txt expire dans moins de 30 jours : le renouveler (BobineWeb : scripts/security-txt/sign.sh)"; exit 1; }
+          [ "$left" -ge 30 ] || { echo "::error::security.txt expire dans moins de 30 jours : le renouveler et le signer, puis le recopier ici"; exit 1; }
 
       - name: La clé OpenPGP n'expire pas dans moins de 90 jours
         run: |
