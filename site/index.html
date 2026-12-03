@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobine security</title>
+<meta name="description" content="Report a Bobine vulnerability privately: OpenPGP key, fingerprint and signed security.txt.">
+<link rel="canonical" href="https://security.bobine.fit/">
+<link rel="alternate" hreflang="en" href="https://security.bobine.fit/">
+<link rel="alternate" hreflang="fr" href="https://security.bobine.fit/fr/">
+<link rel="alternate" hreflang="x-default" href="https://security.bobine.fit/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/copy.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>Bobine security</h1>
+<p class="lead">Report vulnerabilities in the Bobine software, its website or its signed package repositories privately. Encrypt the report with the key below.</p>
+</header>
+<section>
+<h2>Key</h2>
+<dl>
+<dt>Identity</dt><dd>Bobine Security &lt;security@bobine.fit&gt;</dd>
+<dt>Fingerprint</dt><dd><code>23CA D324 C507 FB0F 97E6 AECA 6E4C 020E F8BD FEB2</code></dd>
+<dt>Algorithms</dt><dd>Ed25519, Curve25519</dd>
+<dt>Expires</dt><dd>2028-10-06</dd>
+<dt>Files</dt><dd><a href="/security.asc">security.asc</a> · <a href="/.well-known/security.txt">security.txt</a></dd>
+</dl>
+</section>
+<section>
+<h2>Report</h2>
+<p>1. Fetch the key and check its fingerprint against the one above:</p>
+<pre><code>gpg --locate-keys security@bobine.fit
+gpg --fingerprint security@bobine.fit</code></pre>
+<p>2. Encrypt the report. Attach your own public key to get an encrypted reply:</p>
+<pre><code>gpg --armor --encrypt --recipient security@bobine.fit report.txt</code></pre>
+<p>3. Send the encrypted file to <a href="mailto:security@bobine.fit">security@bobine.fit</a>, or open a <a href="https://github.com/FantasmaGlad/Bobine/security/advisories/new">private GitHub report</a>.</p>
+<p>Full policy: <a href="https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md">SECURITY.md</a>.</p>
+</section>
+<section>
+<h2>History</h2>
+<ul>
+<li>2026-10-08: This site published.</li>
+<li>2026-10-07: Current key put into service.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p><a href="https://bobine.fit">bobine.fit</a> · <a href="https://packages.bobine.fit">packages</a> · <a href="https://github.com/FantasmaGlad/Bobine">GitHub</a> · <a href="/fr/">Français</a></p>
+</footer>
+</body>
+</html>

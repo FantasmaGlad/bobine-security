@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité de Bobine</title>
+<meta name="description" content="Signaler en privé une vulnérabilité de Bobine : clé OpenPGP, empreinte et security.txt signé.">
+<link rel="canonical" href="https://security.bobine.fit/fr/">
+<link rel="alternate" hreflang="en" href="https://security.bobine.fit/">
+<link rel="alternate" hreflang="fr" href="https://security.bobine.fit/fr/">
+<link rel="alternate" hreflang="x-default" href="https://security.bobine.fit/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/copy.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>Sécurité de Bobine</h1>
+<p class="lead">Signalez en privé les failles du logiciel Bobine, de son site ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.</p>
+</header>
+<section>
+<h2>Clé</h2>
+<dl>
+<dt>Identité</dt><dd>Bobine Security &lt;security@bobine.fit&gt;</dd>
+<dt>Empreinte</dt><dd><code>23CA D324 C507 FB0F 97E6 AECA 6E4C 020E F8BD FEB2</code></dd>
+<dt>Algorithmes</dt><dd>Ed25519, Curve25519</dd>
+<dt>Expiration</dt><dd>2028-10-06</dd>
+<dt>Fichiers</dt><dd><a href="/security.asc">security.asc</a> · <a href="/.well-known/security.txt">security.txt</a></dd>
+</dl>
+</section>
+<section>
+<h2>Signaler</h2>
+<p>1. Récupérez la clé et comparez son empreinte avec celle ci-dessus :</p>
+<pre><code>gpg --locate-keys security@bobine.fit
+gpg --fingerprint security@bobine.fit</code></pre>
+<p>2. Chiffrez le rapport. Joignez votre propre clé publique pour recevoir une réponse chiffrée :</p>
+<pre><code>gpg --armor --encrypt --recipient security@bobine.fit report.txt</code></pre>
+<p>3. Envoyez le fichier chiffré à <a href="mailto:security@bobine.fit">security@bobine.fit</a>, ou ouvrez un <a href="https://github.com/FantasmaGlad/Bobine/security/advisories/new">signalement privé sur GitHub</a>.</p>
+<p>Politique complète : <a href="https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md">SECURITY.md</a>.</p>
+</section>
+<section>
+<h2>Historique</h2>
+<ul>
+<li>2026-10-08 : Publication de ce site.</li>
+<li>2026-10-07 : Mise en service de la clé actuelle.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p><a href="https://bobine.fit">bobine.fit</a> · <a href="https://packages.bobine.fit">packages</a> · <a href="https://github.com/FantasmaGlad/Bobine">GitHub</a> · <a href="/">English</a></p>
+</footer>
+</body>
+</html>
