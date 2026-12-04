@@ -27,3 +27,12 @@ La page publie la clé OpenPGP, son empreinte et le `security.txt` signé. La cl
 Consultation seule, tous droits réservés : [LICENSE](../../LICENSE).
 
 Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contributions : [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Dépôts liés
+
+| Dépôt | Contenu |
+| :--- | :--- |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="Bobine">&nbsp;**[Bobine](https://github.com/FantasmaGlad/Bobine)** | application |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="BobineWeb">&nbsp;**[BobineWeb](https://github.com/FantasmaGlad/BobineWeb)** | site, [bobine.fit](https://bobine.fit) |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-packages">&nbsp;**[bobine-packages](https://github.com/FantasmaGlad/bobine-packages)** | dépôts de paquets, [packages.bobine.fit](https://packages.bobine.fit/fr/) |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="homebrew-bobine">&nbsp;**[homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine)** | tap Homebrew macOS |
