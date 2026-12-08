@@ -10,12 +10,21 @@ const SITE = "https://security.bobine.fit";
 const FP = readFileSync(join(root, "fingerprint.txt"), "utf8").trim().replace(/(.{4})(?!$)/g, "$1 ");
 const ADVISORY = "https://github.com/FantasmaGlad/Bobine/security/advisories/new";
 const POLICY = "https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md";
+const KEY = { identity: "Bobine Security <security@bobine.fit>", algorithms: "Ed25519, Curve25519", expires: "2028-10-06" };
+const FETCH = "gpg --locate-keys security@bobine.fit\ngpg --fingerprint security@bobine.fit";
+const ENCRYPT = "gpg --armor --encrypt --recipient security@bobine.fit report.txt";
+const SITES = [
+  ["bobine.fit", "https://bobine.fit"],
+  ["packages.bobine.fit", "https://packages.bobine.fit"],
+  ["docs.bobine.fit", "https://docs.bobine.fit"],
+];
+const SOURCE = "https://github.com/FantasmaGlad/Bobine";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pre = (s) => `<pre><code>${esc(s)}</code></pre>`;
 
 const T = {
   en: {
-    path: "/", other: "/fr/", otherLabel: "Français",
+    path: "/", other: "/fr/", otherLabel: "Français", colon: ": ",
     title: "Bobine security",
     description: "Report a Bobine vulnerability privately: OpenPGP key, fingerprint and signed security.txt.",
     lead: "Report vulnerabilities in the Bobine software, its website or its signed package repositories privately. Encrypt the report with the key below.",
@@ -25,14 +34,14 @@ const T = {
     step2: "2. Encrypt the report. Attach your own public key to get an encrypted reply:",
     step3: `3. Send the encrypted file to <a href="mailto:security@bobine.fit">security@bobine.fit</a>, or open a <a href="${ADVISORY}">private GitHub report</a>.`,
     policy: `Full policy: <a href="${POLICY}">SECURITY.md</a>.`,
-    history: "History",
+    history: "History", sites: "Related sites", source: "Source code",
     events: [
       ["2026-10-08", "This site published."],
       ["2026-10-07", "Current key put into service."],
     ],
   },
   fr: {
-    path: "/fr/", other: "/", otherLabel: "English",
+    path: "/fr/", other: "/", otherLabel: "English", colon: " : ",
     title: "Sécurité de Bobine",
     description: "Signaler en privé une vulnérabilité de Bobine : clé OpenPGP, empreinte et security.txt signé.",
     lead: "Signalez en privé les failles du logiciel Bobine, de son site ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.",
@@ -42,7 +51,7 @@ const T = {
     step2: "2. Chiffrez le rapport. Joignez votre propre clé publique pour recevoir une réponse chiffrée :",
     step3: `3. Envoyez le fichier chiffré à <a href="mailto:security@bobine.fit">security@bobine.fit</a>, ou ouvrez un <a href="${ADVISORY}">signalement privé sur GitHub</a>.`,
     policy: `Politique complète : <a href="${POLICY}">SECURITY.md</a>.`,
-    history: "Historique",
+    history: "Historique", sites: "Sites liés", source: "Code source",
     events: [
       ["2026-10-08", "Publication de ce site."],
       ["2026-10-07", "Mise en service de la clé actuelle."],
@@ -76,26 +85,26 @@ function page(lang) {
 <section>
 <h2>${t.key}</h2>
 <dl>
-<dt>${t.identity}</dt><dd>Bobine Security &lt;security@bobine.fit&gt;</dd>
+<dt>${t.identity}</dt><dd>${esc(KEY.identity)}</dd>
 <dt>${t.fingerprint}</dt><dd><code>${FP}</code></dd>
-<dt>${t.algorithms}</dt><dd>Ed25519, Curve25519</dd>
-<dt>${t.expires}</dt><dd>2028-10-06</dd>
+<dt>${t.algorithms}</dt><dd>${KEY.algorithms}</dd>
+<dt>${t.expires}</dt><dd>${KEY.expires}</dd>
 <dt>${t.files}</dt><dd><a href="/security.asc">security.asc</a> · <a href="/.well-known/security.txt">security.txt</a></dd>
 </dl>
 </section>
 <section>
 <h2>${t.report}</h2>
 <p>${esc(t.step1)}</p>
-${pre("gpg --locate-keys security@bobine.fit\ngpg --fingerprint security@bobine.fit")}
+${pre(FETCH)}
 <p>${esc(t.step2)}</p>
-${pre("gpg --armor --encrypt --recipient security@bobine.fit report.txt")}
+${pre(ENCRYPT)}
 <p>${t.step3}</p>
 <p>${t.policy}</p>
 </section>
 <section>
 <h2>${t.history}</h2>
 <ul>
-${t.events.map(([d, e]) => `<li>${d}${lang === "fr" ? " : " : ": "}${esc(e)}</li>`).join("\n")}
+${t.events.map(([d, e]) => `<li>${d}${t.colon}${esc(e)}</li>`).join("\n")}
 </ul>
 </section>
 </main>
@@ -131,9 +140,54 @@ function notFound() {
 `;
 }
 
+const markdown = (html) => html.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, "[$2]($1)");
+const fence = (code) => ["```", code, "```"];
+
+function llms(lang) {
+  const t = T[lang];
+  const other = lang === "en" ? "/fr/llms.txt" : "/llms.txt";
+  return [
+    `# ${t.title}`, "", `> ${t.lead}`, "",
+    `${t.otherLabel}${t.colon}${SITE}${other}`, "",
+    `## ${t.key}`, "",
+    `- ${t.identity}${t.colon}${KEY.identity}`,
+    `- ${t.fingerprint}${t.colon}\`${FP}\``,
+    `- ${t.algorithms}${t.colon}${KEY.algorithms}`,
+    `- ${t.expires}${t.colon}${KEY.expires}`,
+    `- ${t.files}${t.colon}[security.asc](${SITE}/security.asc), [security.txt](${SITE}/.well-known/security.txt)`,
+    "", `## ${t.report}`, "",
+    t.step1, "", ...fence(FETCH), "", t.step2, "", ...fence(ENCRYPT), "",
+    markdown(t.step3), "", markdown(t.policy), "",
+    `## ${t.history}`, "",
+    ...t.events.map(([d, e]) => `- ${d}${t.colon}${e}`),
+    "", `## ${t.sites}`, "",
+    ...SITES.map(([name, url]) => `- [${name}](${url}), [llms.txt](${url}/llms.txt)`),
+    `- [${t.source}](${SOURCE})`,
+  ].join("\n") + "\n";
+}
+
+function sitemap() {
+  const updated = T.en.events.map(([d]) => d).sort().at(-1);
+  const alternates = ["en", "fr"].map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${T[lang].path}"/>`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`);
+  const urls = ["en", "fr"].map((lang) => [
+    "  <url>", `    <loc>${SITE}${T[lang].path}</loc>`, ...alternates, `    <lastmod>${updated}</lastmod>`, "  </url>",
+  ].join("\n"));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
 const files = {
   "index.html": page("en"),
   "fr/index.html": page("fr"),
+  "llms.txt": llms("en"),
+  "fr/llms.txt": llms("fr"),
+  "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  "sitemap.xml": sitemap(),
   "404.html": notFound(),
   "assets/site.css": readFileSync(join(root, "source/site.css")),
   "assets/copy.js": readFileSync(join(root, "source/copy.js")),

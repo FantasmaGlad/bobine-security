@@ -1,0 +1,44 @@
+# Sécurité de Bobine
+
+> Signalez en privé les failles du logiciel Bobine, de son site ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.
+
+English : https://security.bobine.fit/llms.txt
+
+## Clé
+
+- Identité : Bobine Security <security@bobine.fit>
+- Empreinte : `23CA D324 C507 FB0F 97E6 AECA 6E4C 020E F8BD FEB2`
+- Algorithmes : Ed25519, Curve25519
+- Expiration : 2028-10-06
+- Fichiers : [security.asc](https://security.bobine.fit/security.asc), [security.txt](https://security.bobine.fit/.well-known/security.txt)
+
+## Signaler
+
+1. Récupérez la clé et comparez son empreinte avec celle ci-dessus :
+
+```
+gpg --locate-keys security@bobine.fit
+gpg --fingerprint security@bobine.fit
+```
+
+2. Chiffrez le rapport. Joignez votre propre clé publique pour recevoir une réponse chiffrée :
+
+```
+gpg --armor --encrypt --recipient security@bobine.fit report.txt
+```
+
+3. Envoyez le fichier chiffré à [security@bobine.fit](mailto:security@bobine.fit), ou ouvrez un [signalement privé sur GitHub](https://github.com/FantasmaGlad/Bobine/security/advisories/new).
+
+Politique complète : [SECURITY.md](https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md).
+
+## Historique
+
+- 2026-10-08 : Publication de ce site.
+- 2026-10-07 : Mise en service de la clé actuelle.
+
+## Sites liés
+
+- [bobine.fit](https://bobine.fit), [llms.txt](https://bobine.fit/llms.txt)
+- [packages.bobine.fit](https://packages.bobine.fit), [llms.txt](https://packages.bobine.fit/llms.txt)
+- [docs.bobine.fit](https://docs.bobine.fit), [llms.txt](https://docs.bobine.fit/llms.txt)
+- [Code source](https://github.com/FantasmaGlad/Bobine)
