@@ -13,7 +13,7 @@ err() { echo "::error::$*"; fail=1; }
 [ -f "$S/.nojekyll" ] || err ".nojekyll absent (le dossier .well-known ne serait pas servi)"
 [ "$(tr -d '[:space:]' < "$S/CNAME")" = "security.bobine.fit" ] || err "CNAME inattendu"
 
-for f in index.html fr/index.html robots.txt sitemap.xml llms.txt security.asc .well-known/security.txt; do
+for f in index.html fr/index.html robots.txt sitemap.xml llms.txt fr/llms.txt security.asc .well-known/security.txt; do
   [ -s "$S/$f" ] || err "Fichier absent ou vide : $S/$f"
 done
 
@@ -69,6 +69,23 @@ for page in root.rglob("*.html"):
             target = target / "index.html"
         if not target.exists():
             print(f"::error::{page} : lien local cassé : {ref}"); bad = 1
+sys.exit(bad)
+PY
+
+python3 -I - "$S" <<'PY' || fail=1
+import re, sys, pathlib
+root = pathlib.Path(sys.argv[1])
+bad = 0
+for name in ("llms.txt", "fr/llms.txt"):
+    text = (root / name).read_text(encoding="utf-8")
+    for url in re.findall(r"https?://[^\s)`>]*[.,;:](?=\s|$)", text):
+        print(f"::error::{name} : ponctuation collée au lien : {url}"); bad = 1
+    for path in re.findall(r"https://security\.bobine\.fit(/[^\s)`>]*)", text):
+        target = root / path.lstrip("/")
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.exists():
+            print(f"::error::{name} : lien cassé : {path}"); bad = 1
 sys.exit(bad)
 PY
 

@@ -1,18 +1,44 @@
-# Bobine Security
+# Bobine security
 
-> Official vulnerability disclosure page of Bobine (https://bobine.fit), the free, open-source, offline video playout software for gyms and fitness studios.
+> Report vulnerabilities in the Bobine software, its website or its signed package repositories privately. Encrypt the report with the key below.
 
-## How to report a vulnerability
-- Encrypt the report with the OpenPGP public key published here: https://security.bobine.fit/security.asc
-- Key identity: Bobine Security <security@bobine.fit> (Ed25519 and Curve25519, expires 2028-10-06)
-- Fingerprint: 23CA D324 C507 FB0F 97E6 AECA 6E4C 020E F8BD FEB2
-- Send to security@bobine.fit, or open a private report: https://github.com/FantasmaGlad/Bobine/security/advisories/new
-- Attach your own public key to receive an encrypted reply.
+Français: https://security.bobine.fit/fr/llms.txt
 
-## Verification
-- Check the fingerprint on at least two channels: this site, the GitHub repository (docs/security/), https://bobine.fit/.well-known/security.asc, `gpg --locate-keys security@bobine.fit`, and the DNS record `openpgp4fpr` on bobine.fit.
-- Signed policy file (RFC 9116): https://security.bobine.fit/.well-known/security.txt
-- Full policy: https://bobine.fit/en/security and https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md
+## Key
 
-## Author
-Clément Barillot (FantasmaGlad), contact@bobine.fit
+- Identity: Bobine Security <security@bobine.fit>
+- Fingerprint: `23CA D324 C507 FB0F 97E6 AECA 6E4C 020E F8BD FEB2`
+- Algorithms: Ed25519, Curve25519
+- Expires: 2028-10-06
+- Files: [security.asc](https://security.bobine.fit/security.asc), [security.txt](https://security.bobine.fit/.well-known/security.txt)
+
+## Report
+
+1. Fetch the key and check its fingerprint against the one above:
+
+```
+gpg --locate-keys security@bobine.fit
+gpg --fingerprint security@bobine.fit
+```
+
+2. Encrypt the report. Attach your own public key to get an encrypted reply:
+
+```
+gpg --armor --encrypt --recipient security@bobine.fit report.txt
+```
+
+3. Send the encrypted file to [security@bobine.fit](mailto:security@bobine.fit), or open a [private GitHub report](https://github.com/FantasmaGlad/Bobine/security/advisories/new).
+
+Full policy: [SECURITY.md](https://github.com/FantasmaGlad/Bobine/blob/main/docs/SECURITY.md).
+
+## History
+
+- 2026-10-08: This site published.
+- 2026-10-07: Current key put into service.
+
+## Related sites
+
+- [bobine.fit](https://bobine.fit), [llms.txt](https://bobine.fit/llms.txt)
+- [packages.bobine.fit](https://packages.bobine.fit), [llms.txt](https://packages.bobine.fit/llms.txt)
+- [docs.bobine.fit](https://docs.bobine.fit), [llms.txt](https://docs.bobine.fit/llms.txt)
+- [Source code](https://github.com/FantasmaGlad/Bobine)
