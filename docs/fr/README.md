@@ -32,18 +32,18 @@ Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contributions : [C
 
 | Site | Contenu |
 | :--- | :--- |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="">&nbsp;**[bobine.fit](https://bobine.fit/fr)** | site |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/bobine-collaboration/main/docs/icons/bobine-collaboration.png" width="20" height="20" valign="middle" alt="">&nbsp;**[docs.bobine.fit](https://docs.bobine.fit)** | documentation (en anglais) |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="">&nbsp;**[packages.bobine.fit](https://packages.bobine.fit/fr/)** | paquets Linux |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="">&nbsp;**[security.bobine.fit](https://security.bobine.fit/fr/)** | contact sécurité |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt=""> **[bobine.fit](https://bobine.fit/fr)** | site |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/bobine-collaboration/main/docs/icons/bobine-collaboration.png" width="20" height="20" valign="middle" alt=""> **[docs.bobine.fit](https://docs.bobine.fit)** | docs en anglais |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt=""> **[packages.bobine.fit](https://packages.bobine.fit/fr/)** | paquets Linux |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt=""> **[security.bobine.fit](https://security.bobine.fit/fr/)** | contact sécurité |
 
 ## Dépôts liés
 
 | Dépôt | Contenu |
 | :--- | :--- |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="Bobine">&nbsp;**[Bobine](https://github.com/FantasmaGlad/Bobine)** | application |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="BobineWeb">&nbsp;**[BobineWeb](https://github.com/FantasmaGlad/BobineWeb)** | site |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-packages">&nbsp;**[bobine-packages](https://github.com/FantasmaGlad/bobine-packages)** | dépôts de paquets Linux |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="homebrew-bobine">&nbsp;**[homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine)** | tap Homebrew macOS |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-security">&nbsp;**[bobine-security](https://github.com/FantasmaGlad/bobine-security)** | page de contact sécurité |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/bobine-collaboration/main/docs/icons/bobine-collaboration.png" width="20" height="20" valign="middle" alt="bobine-collaboration">&nbsp;**[bobine-collaboration](https://github.com/FantasmaGlad/bobine-collaboration)** | documentation et suivi du travail |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="Bobine"> **[Bobine](https://github.com/FantasmaGlad/Bobine)** | application |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="BobineWeb"> **[BobineWeb](https://github.com/FantasmaGlad/BobineWeb)** | site |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-packages"> **[bobine-packages](https://github.com/FantasmaGlad/bobine-packages)** | dépôts de paquets Linux |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="homebrew-bobine"> **[homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine)** | tap Homebrew macOS |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-security"> **[bobine-security](https://github.com/FantasmaGlad/bobine-security)** | page de contact sécurité |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/bobine-collaboration/main/docs/icons/bobine-collaboration.png" width="20" height="20" valign="middle" alt="bobine-collaboration"> **[bobine-collaboration](https://github.com/FantasmaGlad/bobine-collaboration)** | documentation et suivi du travail |
