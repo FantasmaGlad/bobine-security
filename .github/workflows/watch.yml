@@ -1,4 +1,4 @@
-name: Surveillance du site de sécurité
+name: Security site watch
 
 on:
   schedule:
@@ -24,82 +24,82 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Empreinte attendue (fichier unique du dépôt)
+      - name: Expected fingerprint (single file of the repository)
         run: echo "EXPECTED_FPR=$(tr -d '[:space:]' < fingerprint.txt)" >> "$GITHUB_ENV"
 
-      - name: Le domaine pointe vers l'infrastructure officielle (GitHub Pages ou Proxy Cloudflare)
+      - name: The domain points to GitHub Pages or the Cloudflare proxy
         run: |
           set -euo pipefail
           got_cname="$(dig +short CNAME security.bobine.fit @1.1.1.1 | head -n1 || true)"
-          echo "CNAME DNS direct : ${got_cname:-<aucun ou aplati par Cloudflare>}"
+          echo "Direct DNS CNAME: ${got_cname:-<none or flattened by Cloudflare>}"
           if [ -n "$got_cname" ]; then
             if [ "$got_cname" != "$EXPECTED_CNAME" ]; then
-              echo "::error::CNAME inattendu pour security.bobine.fit : $got_cname"
+              echo "::error::Unexpected CNAME for security.bobine.fit: $got_cname"
               exit 1
             fi
-            echo "Validation CNAME GitHub Pages réussie ($got_cname)"
+            echo "GitHub Pages CNAME verified ($got_cname)"
           else
             ips="$(dig +short A security.bobine.fit @1.1.1.1 || true)"
-            echo "Adresses IP résolues : $ips"
-            [ -n "$ips" ] || { echo "::error::Impossible de résoudre security.bobine.fit"; exit 1; }
+            echo "Resolved addresses: $ips"
+            [ -n "$ips" ] || { echo "::error::security.bobine.fit does not resolve"; exit 1; }
             hdr="$(curl -fsSI --max-time 15 "https://security.bobine.fit" | tr -d '\r')"
             if ! grep -qiE 'server: (cloudflare|github\.com)' <<< "$hdr"; then
-              echo "::error::Le serveur ne correspond ni à Cloudflare ni à GitHub Pages"
+              echo "::error::The server is neither Cloudflare nor GitHub Pages"
               exit 1
             fi
-            echo "Validation de la résolution DNS proxifiée réussie."
+            echo "Proxied DNS resolution verified."
           fi
 
-      - name: Ce dépôt publie bien le domaine
+      - name: This repository serves the domain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           cname="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname')"
-          echo "domaine publié par ${GITHUB_REPOSITORY} : ${cname:-<aucun>}"
-          [ "$cname" = "security.bobine.fit" ] || { echo "::error::le domaine n'est plus servi par ce dépôt : il peut être repris"; exit 1; }
+          echo "Domain served by ${GITHUB_REPOSITORY}: ${cname:-<none>}"
+          [ "$cname" = "security.bobine.fit" ] || { echo "::error::The domain is no longer served by this repository and can be taken over"; exit 1; }
 
-      - name: Le site répond en HTTPS et sert exactement le contenu du dépôt
+      - name: The site answers over HTTPS and serves the repository content
         run: bash scripts/smoke.sh "$SITE"
 
-      - name: Même empreinte sur tous les canaux
+      - name: Same fingerprint on every channel
         run: |
           set -euo pipefail
           check() {
             fpr="$(curl -fsS --max-time 30 "$2" | gpg --show-keys --with-colons 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')"
-            echo "$1 : ${fpr:-<aucune>}"
-            [ "$fpr" = "$EXPECTED_FPR" ] || { echo "::error::empreinte différente sur $1"; exit 1; }
+            echo "$1: ${fpr:-<none>}"
+            [ "$fpr" = "$EXPECTED_FPR" ] || { echo "::error::Different fingerprint on $1"; exit 1; }
           }
           check "security.bobine.fit" "$SITE/security.asc"
           check "bobine.fit" "$MAIN_SITE/.well-known/security.asc"
-          check "dépôt Bobine (GitHub)" "$REPO_RAW"
+          check "Bobine repository (GitHub)" "$REPO_RAW"
           dns="$(dig +short TXT bobine.fit @1.1.1.1 | tr -d '"' | grep -c "openpgp4fpr:$EXPECTED_FPR" || true)"
-          echo "DNS openpgp4fpr : $dns"
-          [ "$dns" -ge 1 ] || { echo "::error::enregistrement DNS openpgp4fpr absent ou différent"; exit 1; }
+          echo "DNS openpgp4fpr: $dns"
+          [ "$dns" -ge 1 ] || { echo "::error::DNS openpgp4fpr record missing or different"; exit 1; }
 
-      - name: security.txt signé, valide et loin de son expiration
+      - name: security.txt is signed, valid and far from expiry
         run: |
           set -euo pipefail
           curl -fsS "$MAIN_SITE/.well-known/security.asc" | gpg --import 2>/dev/null
           fetch_and_verify() {
             curl -fsS --max-time 30 "$2/.well-known/security.txt" -o "$3"
             out="$(gpg --status-fd 1 --verify "$3" 2>/dev/null || true)"
-            grep -q "VALIDSIG $EXPECTED_FPR" <<< "$out" || { echo "::error::signature de $2/.well-known/security.txt invalide"; exit 1; }
-            echo "signature valide : $1 ($2)"
+            grep -q "VALIDSIG $EXPECTED_FPR" <<< "$out" || { echo "::error::Invalid signature of $2/.well-known/security.txt"; exit 1; }
+            echo "Valid signature: $1 ($2)"
           }
-          fetch_and_verify "site principal" "$MAIN_SITE" /tmp/security-main.txt
-          fetch_and_verify "site dédié" "$SITE" /tmp/security-site.txt
+          fetch_and_verify "main site" "$MAIN_SITE" /tmp/security-main.txt
+          fetch_and_verify "security site" "$SITE" /tmp/security-site.txt
           cmp /tmp/security-main.txt /tmp/security-site.txt \
-            || { echo "::error::les deux security.txt diffèrent"; exit 1; }
+            || { echo "::error::The two security.txt files differ"; exit 1; }
           expires="$(sed -n 's/^Expires: //p' /tmp/security-main.txt | head -n1)"
           left=$(( ( $(date -u -d "$expires" +%s) - $(date -u +%s) ) / 86400 ))
-          echo "security.txt expire dans $left jours ($expires)"
-          [ "$left" -ge 30 ] || { echo "::error::security.txt expire dans moins de 30 jours : le renouveler et le signer, puis le recopier ici"; exit 1; }
+          echo "security.txt expires in $left days ($expires)"
+          [ "$left" -ge 30 ] || { echo "::error::security.txt expires in less than 30 days: renew it, sign it and copy it here"; exit 1; }
 
-      - name: La clé OpenPGP n'expire pas dans moins de 90 jours
+      - name: The OpenPGP key does not expire within 90 days
         run: |
           set -euo pipefail
           exp="$(curl -fsS "$MAIN_SITE/.well-known/security.asc" | gpg --show-keys --with-colons 2>/dev/null | awk -F: '/^pub/{print $7; exit}')"
           left=$(( ( exp - $(date -u +%s) ) / 86400 ))
-          echo "la clé expire dans $left jours"
-          [ "$left" -ge 90 ] || { echo "::error::la clé OpenPGP expire dans moins de 90 jours : la renouveler"; exit 1; }
+          echo "The key expires in $left days"
+          [ "$left" -ge 90 ] || { echo "::error::The OpenPGP key expires in less than 90 days: renew it"; exit 1; }

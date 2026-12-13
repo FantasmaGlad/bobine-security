@@ -22,19 +22,19 @@ check() {
     [ "$code" = "200" ] || return 1
   done
   for p in /assets/site.css; do
-    cmp -s <(curl -fsS --max-time 30 "$SITE$p") "site$p" || { echo "ressource servie différente : $p"; return 1; }
+    cmp -s <(curl -fsS --max-time 30 "$SITE$p") "site$p" || { echo "Served resource differs: $p"; return 1; }
   done
   page=$(curl -fsS --max-time 30 "$SITE/")
-  grep -q "$FPR_SPACED" <<< "$page" || { echo "empreinte absente de la page d'accueil"; return 1; }
-  cmp -s <(curl -fsS --max-time 30 "$SITE/security.asc") site/security.asc || { echo "security.asc servi différent du dépôt"; return 1; }
+  grep -q "$FPR_SPACED" <<< "$page" || { echo "Fingerprint missing from the home page"; return 1; }
+  cmp -s <(curl -fsS --max-time 30 "$SITE/security.asc") site/security.asc || { echo "Served security.asc differs from the repository"; return 1; }
   txt=$(mktemp); curl -fsS --max-time 30 "$SITE/.well-known/security.txt" -o "$txt"
-  cmp -s "$txt" site/.well-known/security.txt || { rm -f "$txt"; echo "security.txt servi différent du dépôt"; return 1; }
+  cmp -s "$txt" site/.well-known/security.txt || { rm -f "$txt"; echo "Served security.txt differs from the repository"; return 1; }
   gh=$(mktemp -d)
   gpg --homedir "$gh" --batch --quiet --import site/security.asc 2>/dev/null
   out=$(gpg --homedir "$gh" --batch --status-fd 1 --verify "$txt" 2>/dev/null || true)
   rm -rf "$gh" "$txt"
-  grep -q "VALIDSIG $FPR" <<< "$out" || { echo "signature invalide"; return 1; }
+  grep -q "VALIDSIG $FPR" <<< "$out" || { echo "Invalid signature"; return 1; }
 }
 
 attempt check
-echo "Site de sécurité en ligne conforme : $SITE"
+echo "Live security site verified: $SITE"
