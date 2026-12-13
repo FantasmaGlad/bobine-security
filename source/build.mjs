@@ -196,10 +196,10 @@ const files = {
 for (const [file, body] of Object.entries(files)) {
   const target = join(output, file);
   if (check) {
-    if (!readFileSync(target).equals(Buffer.from(body))) throw new Error(`${file} : génération périmée (node source/build.mjs)`);
+    if (!readFileSync(target).equals(Buffer.from(body))) throw new Error(`${file}: stale output (node source/build.mjs)`);
   } else {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, body);
   }
 }
-console.log(`Site de sécurité : ${Object.keys(files).length} fichiers ${check ? "à jour" : "générés"}.`);
+console.log(`Security site: ${Object.keys(files).length} files ${check ? "up to date" : "generated"}.`);
