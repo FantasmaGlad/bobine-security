@@ -26,7 +26,7 @@ jobs:
   build:
     name: Build the site artifact
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -46,7 +46,7 @@ jobs:
   deploy:
     name: Publish security.bobine.fit
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       pages: write # publish the site with actions/deploy-pages
@@ -76,7 +76,7 @@ jobs:
   smoke:
     name: Live checks
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
