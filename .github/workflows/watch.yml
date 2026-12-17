@@ -5,9 +5,11 @@ on:
     - cron: "17 6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: read
+permissions: {}
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
 
 env:
   EXPECTED_CNAME: "fantasmaglad.github.io."
@@ -17,8 +19,12 @@ env:
 
 jobs:
   watch:
+    name: Watch the published security site
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read # read the custom domain of this repository's Pages site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
