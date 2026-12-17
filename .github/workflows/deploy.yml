@@ -9,8 +9,7 @@ on:
       - "LICENSE"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: deploy
@@ -22,22 +21,15 @@ jobs:
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
-      security-events: write
+      security-events: write # ceiling of the CodeQL job of ci.yml, which does not run when called
 
-  deploy:
-    name: Publish security.bobine.fit
+  build:
+    name: Build the site artifact
     needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
-      pages: write
-      id-token: write
-      deployments: write
-      actions: write
-    environment:
-      name: github-pages
-      url: https://security.bobine.fit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,6 +42,21 @@ jobs:
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
           if-no-files-found: error
+
+  deploy:
+    name: Publish security.bobine.fit
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write # publish the site with actions/deploy-pages
+      id-token: write # OIDC token required by actions/deploy-pages
+      deployments: write # delete the previous deployments
+      actions: write # delete the site artifact of this run
+    environment:
+      name: github-pages
+      url: https://security.bobine.fit
+    steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Keep only the active deployment and drop the site artifact
         continue-on-error: true
@@ -69,8 +76,10 @@ jobs:
   smoke:
     name: Live checks
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

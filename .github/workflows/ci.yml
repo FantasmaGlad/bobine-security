@@ -4,20 +4,58 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "37 4 * * 2"
   workflow_call:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  scope:
+    name: Scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+      workflows: ${{ steps.scope.outputs.workflows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CALLER: ${{ github.workflow }}
+        run: |
+          set -euo pipefail
+          if [ "$CALLER" != "CI" ]; then
+            printf 'code=false\nworkflows=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
+            printf 'code=true\nworkflows=true\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          code=false
+          workflows=false
+          if grep -qvE '(\.md$|^docs/|^LICENSE$)' <<< "$changed"; then code=true; fi
+          if grep -q '^\.github/' <<< "$changed"; then workflows=true; fi
+          printf 'code=%s\nworkflows=%s\n' "$code" "$workflows" >> "$GITHUB_OUTPUT"
+
   site:
     name: Site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,9 +68,12 @@ jobs:
 
   workflow-checks:
     name: Workflow checks (actionlint, zizmor)
-    if: github.workflow == 'CI'
+    needs: [scope]
+    if: needs.scope.outputs.workflows == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,16 +85,17 @@ jobs:
       - name: zizmor
         env:
           GH_TOKEN: ${{ github.token }}
-        run: zizmor --format plain .
+        run: zizmor --persona auditor --format plain .
 
   codeql:
     name: CodeQL (${{ matrix.language }})
-    if: github.workflow == 'CI'
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
-      security-events: write
+      security-events: write # upload the CodeQL results
     strategy:
       fail-fast: false
       matrix:
@@ -66,6 +108,40 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: none
+          queries: security-and-quality
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [scope, site, workflow-checks, codeql]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every applicable check is green
+        env:
+          SCOPE: ${{ needs.scope.result }}
+          SITE: ${{ needs.site.result }}
+          WORKFLOWS: ${{ needs.workflow-checks.result }}
+          CODEQL: ${{ needs.codeql.result }}
+          CODE_SCOPE: ${{ needs.scope.outputs.code }}
+          WORKFLOWS_SCOPE: ${{ needs.scope.outputs.workflows }}
+        run: |
+          set -eu
+          fail=0
+          check() {
+            if [ "$2" = success ] || { [ "$2" = skipped ] && [ "$3" = false ]; }; then
+              echo "$1: $2"
+            else
+              echo "::error::$1: $2"
+              fail=1
+            fi
+          }
+          check scope "$SCOPE" true
+          check site "$SITE" true
+          check workflow-checks "$WORKFLOWS" "$WORKFLOWS_SCOPE"
+          check codeql "$CODEQL" "$CODE_SCOPE"
+          exit "$fail"
