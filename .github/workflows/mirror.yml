@@ -18,7 +18,7 @@ concurrency:
 jobs:
   gitlab:
     if: github.repository_owner == 'FantasmaGlad' && github.actor != 'dependabot[bot]' && github.ref == 'refs/heads/main'
-    uses: FantasmaGlad/bobine-collaboration/.github/workflows/gitlab-mirror.yml@a21786cf3d83f3293e6ced38b562a299424ec9fe
+    uses: FantasmaGlad/bobine-collaboration/.github/workflows/gitlab-mirror.yml@a21786cf3d83f3293e6ced38b562a299424ec9fe # zizmor: ignore[stale-action-refs] workflow of this project, pinned to the commit that introduced it, untagged
     permissions: {}
     secrets:
       GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
