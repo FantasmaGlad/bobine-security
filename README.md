@@ -24,7 +24,7 @@
 
 ## Content
 
-The page publishes the OpenPGP key, its fingerprint and the signed `security.txt`. The key and `security.txt` are copies of those served by bobine.fit; the checks refuse any difference, a bad signature or an expiry within 30 days for `security.txt` and 90 days for the key.
+The page tells how to report a vulnerability in Bobine privately; [SECURITY.md](docs/SECURITY.md) gives the details.
 
 ## License
 

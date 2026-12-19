@@ -20,7 +20,7 @@
 
 ## Contenu
 
-La page publie la clé OpenPGP, son empreinte et le `security.txt` signé. La clé et `security.txt` sont des copies de ceux servis par bobine.fit ; les contrôles refusent toute différence, une signature invalide ou une expiration à moins de 30 jours pour `security.txt` et de 90 jours pour la clé.
+La page indique comment signaler en privé une faille de Bobine ; [SECURITY.md](../SECURITY.md) donne le détail.
 
 ## Licence
 
