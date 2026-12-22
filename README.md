@@ -18,9 +18,9 @@
   <a href="https://github.com/FantasmaGlad/bobine-security/actions/workflows/watch.yml"><img src="https://github.com/FantasmaGlad/bobine-security/actions/workflows/watch.yml/badge.svg?branch=main" alt="Watch"></a>
 </p>
 
-## Content
+## What it does
 
-The page tells how to report a vulnerability in Bobine privately; [SECURITY.md](docs/SECURITY.md) gives the details.
+This repository builds [security.bobine.fit](https://security.bobine.fit), the page that tells how to report a vulnerability in Bobine privately. The page gives the contact address, the key that encrypts a report and the signed `security.txt` file. [SECURITY.md](docs/SECURITY.md) gives the details.
 
 ## License
 
