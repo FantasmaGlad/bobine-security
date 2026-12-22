@@ -14,10 +14,6 @@
   <a href="../../README.md">English</a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/gitlab.svg" width="16" height="16" valign="middle" alt="GitLab">&nbsp;Copie de secours : <a href="https://gitlab.com/FantasmaGlad/bobine-security">GitLab</a>
-</p>
-
 ## Contenu
 
 La page indique comment signaler en privé une faille de Bobine ; [SECURITY.md](../SECURITY.md) donne le détail.

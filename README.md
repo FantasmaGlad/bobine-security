@@ -15,10 +15,6 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/gitlab.svg" width="16" height="16" valign="middle" alt="GitLab">&nbsp;Backup copy: <a href="https://gitlab.com/FantasmaGlad/bobine-security">GitLab</a>
-</p>
-
-<p align="center">
   <a href="https://github.com/FantasmaGlad/bobine-security/actions/workflows/watch.yml"><img src="https://github.com/FantasmaGlad/bobine-security/actions/workflows/watch.yml/badge.svg?branch=main" alt="Watch"></a>
 </p>
 
