@@ -24,7 +24,7 @@ The page tells how to report a vulnerability in Bobine privately; [SECURITY.md](
 
 ## License
 
-View-only, all rights reserved: [LICENSE](LICENSE).
+[MIT](LICENSE). The Bobine name and logos are not licensed: [NOTICE.md](https://github.com/FantasmaGlad/Bobine/blob/main/docs/NOTICE.md#name-and-logos).
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
