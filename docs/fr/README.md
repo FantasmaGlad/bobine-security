@@ -20,7 +20,7 @@ La page indique comment signaler en privé une faille de Bobine ; [SECURITY.md](
 
 ## Licence
 
-Consultation seule, tous droits réservés : [LICENSE](../../LICENSE).
+[MIT](../../LICENSE). Le nom et les logos Bobine ne sont pas concédés : [NOTICE.md](https://github.com/FantasmaGlad/Bobine/blob/main/docs/NOTICE.md#name-and-logos).
 
 Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contributions : [CONTRIBUTING.md](../CONTRIBUTING.md).
 
