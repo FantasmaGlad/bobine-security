@@ -14,9 +14,9 @@
   <a href="../../README.md">English</a>
 </p>
 
-## Contenu
+## Ce que fait ce dépôt
 
-La page indique comment signaler en privé une faille de Bobine ; [SECURITY.md](../SECURITY.md) donne le détail.
+Ce dépôt construit [security.bobine.fit](https://security.bobine.fit/fr/), la page qui explique comment signaler une vulnérabilité de Bobine en privé. La page donne l'adresse de contact, la clé qui chiffre un signalement et le fichier `security.txt` signé. [SECURITY.md](../SECURITY.md) donne les détails.
 
 ## Licence
 
